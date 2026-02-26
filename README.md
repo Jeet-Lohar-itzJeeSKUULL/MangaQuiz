@@ -1,264 +1,277 @@
-📚 MangaQuiz
-A Role-Based Online Test & Quiz Management Platform (Django)
+# 🎯 MangaQuiz
 
-🚀 MangaQuiz is a full-stack web application built using Django that enables instructors to create, assign, and manage tests while allowing students to attempt quizzes with auto-save functionality and real-time result publishing.
+### 🚀 A Production-Ready Role-Based Online Examination Platform
 
-Designed with scalability, clean UI, and role-based architecture in mind, MangaQuiz simulates a real-world online examination platform.
+<p align="center">
 
-🌟 Key Features
-🔐 Authentication & Authorization
+![Django](https://img.shields.io/badge/Django-4.x-green?style=for-the-badge\&logo=django)
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge\&logo=python)
+![Bootstrap](https://img.shields.io/badge/Frontend-Bootstrap-purple?style=for-the-badge\&logo=bootstrap)
+![SQLite](https://img.shields.io/badge/Database-SQLite-lightgrey?style=for-the-badge\&logo=sqlite)
+![Status](https://img.shields.io/badge/Project-Active-success?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
-  OTP-based secure authentication
-  
-  Role-based access control:
-  
-    👨‍🏫 Instructor
-    
-    🎓 Student
-    
-    🛠 Admin
-  
-  Custom user roles and permissions
+</p>
 
-📝 Test Management (Instructor)
+---
 
-  Create Tests with:
-  
-    Title
-    
-    Description
-    
-    Duration
-    
-    Total Marks
-    
-    Passing Criteria
-  
-  Add / Edit / Delete Questions
-  
-  Question types supported:
-  
-    MCQs
-    
-    Multiple correct options
-  
-  Assign tests to selected students
-  
-  Publish / Unpublish results
-  
-  View submissions dashboard
-  
-  Track student performance
+## 📌 Overview
 
-🧠 Student Panel
+**MangaQuiz** is a full-stack web-based examination management system built using **Django**.
 
-  View assigned tests
-  
-  Attempt test with:
-  
-    Timer support
-    
-    Auto-save answers
-    
-    Navigation between questions
-  
-  Submit test
-  
-  View results (after publishing)
-  
-  See marks and evaluation
+It enables:
 
-📊 Admin Panel
+* 👨‍🏫 Instructors to create, manage, and assign tests
+* 🎓 Students to attempt exams with auto-save and timer functionality
+* 🛠 Admin to manage users and system-level controls
 
-  Manage:
-  
-    Users
-    
-    Roles
-    
-    Tests
-    
-    Submissions
-  
-  Full Django Admin integration
-  
-  Custom Admin dashboard enhancements
+The system simulates a real-world online testing platform with secure authentication, role-based access control, real-time submission tracking, and controlled result publishing.
 
-🏗️ Project Architecture
+---
 
-MangaQuiz follows a clean modular architecture:
+# 🏗️ System Architecture
 
-    MangaQuiz/
-    │
-    ├── accounts/        # Authentication & Role management
-    ├── exams/           # Test & Question logic
-    ├── submissions/     # Answer storing & evaluation
-    ├── dashboard/       # Instructor & Student dashboards
-    ├── templates/       # HTML templates
-    ├── static/          # CSS, JS, Images
-    └── manage.py
+```
+MangaQuiz/
+│
+├── accounts/        # OTP authentication & role management
+├── exams/           # Test & Question management logic
+├── submissions/     # Answer storage & evaluation engine
+├── dashboard/       # Instructor & Student dashboards
+├── templates/       # HTML UI templates
+├── static/          # CSS, JS, Assets
+└── manage.py
+```
 
-⚙️ Tech Stack
+### 🔹 Architecture Highlights
 
-Layer	            Technology Used
-Backend	          Django (Python)
-Frontend	        HTML, CSS, Bootstrap
-Database	        SQLite (Development)
-Auth	            OTP-based login
-Hosting	          Ready for deployment (Render / Railway / VPS)
+* Modular Django app structure
+* Clear separation of concerns
+* Role-based routing logic
+* Secure backend validation layer
+* Dynamic marks calculation engine
 
-🔄 Core Functional Flow
+---
 
-  1. User registers (OTP verified)
-  
-  2. Role assigned (Student / Instructor)
-  
-  3. Instructor creates test
-  
-  4. Instructor adds questions
-  
-  5. Instructor assigns test
-  
-  6. Student attempts test
-  
-  7. Auto-save stores responses
-  
-  8. Instructor reviews submissions
-  
-  9. Instructor publishes results
-  
-  10. Student views results
- 
-🧩 Advanced Features Implemented
+# ✨ Core Features
 
-  ✅ Auto-save mechanism for test attempts
-  
-  ✅ Role-based dashboard rendering
-  
-  ✅ Result publish / unpublish toggle
-  
-  ✅ Submissions tracking per student
-  
-  ✅ Clean UI for question adding
-  
-  ✅ Protected test access (only assigned students)
-  
-  ✅ Timer-based submission handling
-  
-  ✅ Dynamic total marks calculation
-  
-  ✅ Secure backend validations
+## 🔐 Authentication & Authorization
 
-🔒 Security Considerations
+* OTP-based secure login
+* Custom role system:
 
-  CSRF Protection enabled
-  
-  Role-based route protection
-  
-  Authenticated test access
-  
-  Server-side validation for submissions
-  
-  OTP verification for login security
+  * 👨‍🏫 Instructor
+  * 🎓 Student
+  * 🛠 Admin
+* Role-protected routes
+* CSRF protection enabled
+* Secure session handling
 
-🧪 How to Run Locally
-1️⃣ Clone the Repository
+---
 
-    git clone https://github.com/your-username/MangaQuiz.git
-    cd MangaQuiz
+## 📝 Instructor Panel
 
-2️⃣ Create Virtual Environment
+### Test Creation Engine
 
-    python -m venv venv
-    source venv/bin/activate   # Mac/Linux
-    venv\Scripts\activate      # Windows
+* Create tests with Title, Description, Duration, Total Marks, and Passing Criteria
 
-3️⃣ Install Dependencies
+### Question Management
 
-    pip install -r requirements.txt
+* Add / Edit / Delete questions
+* Supports:
 
-4️⃣ Apply Migrations
+  * Single Correct MCQs
+  * Multiple Correct Options
+* Automatic total marks calculation
 
-    python manage.py makemigrations
-    python manage.py migrate
+### Assignment & Monitoring
 
-5️⃣ Create Superuser
+* Assign tests to selected students
+* View submissions dashboard
+* Track performance per student
+* Publish / Unpublish results dynamically
 
-    python manage.py createsuperuser
+---
 
-6️⃣ Run Server
+## 🧠 Student Panel
 
-    python manage.py runserver
+* View assigned tests
+* Attempt exam with:
 
-Open:
+  * ⏳ Timer-based submission
+  * 💾 Auto-save answers
+  * 🔄 Question navigation
+* Secure submission system
+* View marks after result publication
 
-    http://127.0.0.1:8000/
+---
 
-🧠 What This Project Demonstrates
+## 📊 Admin Panel
 
-  Strong Django fundamentals
-  
-  Role-based system architecture
-  
-  Real-world exam management logic
-  
-  Backend validation skills
-  
-  Clean database modeling
-  
-  UI/UX structuring
-  
-  End-to-end workflow implementation
-  
-  Production-level thinking
+* Manage Users, Roles, Tests, and Submissions
+* Enhanced Django Admin integration
+* System-level moderation controls
 
-📌 Future Improvements
+---
 
-  Randomized question order
-  
-  Negative marking logic
-  
-  Full test analytics dashboard
-  
-  CSV / Excel export of results
-  
-  Deployment on cloud
-  
-  Docker containerization
-  
-  REST API version (DRF)
+# 🔄 Application Workflow
 
-📈 Learning Outcomes
+1️⃣ User registers → OTP verification
+2️⃣ Role assigned (Instructor / Student)
+3️⃣ Instructor creates test
+4️⃣ Instructor adds questions
+5️⃣ Instructor assigns test
+6️⃣ Student attempts exam (Auto-save enabled)
+7️⃣ Submission stored securely
+8️⃣ Instructor reviews responses
+9️⃣ Instructor publishes results
+🔟 Student views marks
 
-  Through this project, I gained practical experience in:
-  
-  Designing scalable Django apps
-  
-  Managing relational database models
-  
-  Implementing real-time logic like auto-save
-  
-  Handling role-based authorization
-  
-  Building structured dashboard systems
-  
-  Debugging production-level issues
+---
 
-👨‍💻 Developer
+# 🧩 Advanced Functionalities
 
-    Jeet Lohar
-    Backend Developer | Django | Python | Full Stack Enthusiast
+* ✅ Auto-save mechanism for in-progress exams
+* ✅ Timer-based submission enforcement
+* ✅ Result publish/unpublish control
+* ✅ Protected test access (only assigned students)
+* ✅ Backend validation to prevent tampering
+* ✅ Dynamic total marks computation
+* ✅ Submission tracking system
+* ✅ Role-based dashboard rendering
 
-⭐ Why MangaQuiz Stands Out
+---
 
-  Unlike basic CRUD projects, MangaQuiz simulates a real examination platform with:
-  
-  Complete lifecycle from creation → assignment → attempt → evaluation
-  
-  Role-based architecture
-  
-  Real-world workflow implementation
-  
-  Clean modular codebase
-  
-  Practical scalability
+# ⚙️ Tech Stack
+
+| Layer      | Technology                   |
+| ---------- | ---------------------------- |
+| Backend    | Django (Python)              |
+| Frontend   | HTML, CSS, Bootstrap         |
+| Database   | SQLite (Development)         |
+| Auth       | OTP-Based Verification       |
+| Deployment | Render / Railway / VPS Ready |
+
+---
+
+# 🛡️ Security Implementation
+
+* CSRF protection enabled
+* Role-based route guarding
+* Server-side validation
+* Authenticated test access
+* OTP-based login verification
+* Restricted direct URL manipulation
+
+---
+
+# 📸 Screenshots
+
+> Add screenshots inside a `/screenshots` folder and link them here.
+
+```
+## Instructor Dashboard
+![Instructor Dashboard](screenshots/instructor_dashboard.png)
+
+## Student Exam Interface
+![Student Panel](screenshots/student_panel.png)
+```
+
+---
+
+# 🚀 Local Setup Guide
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/your-username/MangaQuiz.git
+cd MangaQuiz
+```
+
+## 2️⃣ Create Virtual Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate   # Mac/Linux
+venv\Scripts\activate      # Windows
+```
+
+## 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## 4️⃣ Apply Migrations
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+## 5️⃣ Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+## 6️⃣ Run Development Server
+
+```bash
+python manage.py runserver
+```
+
+Visit:
+[http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+---
+
+# 📈 What This Project Demonstrates
+
+* Advanced Django application structuring
+* Role-based system architecture
+* Real-world exam workflow logic
+* Secure backend validation techniques
+* Modular app design
+* Scalable project planning
+* Production-ready mindset
+
+---
+
+# 🔮 Future Enhancements
+
+* Randomized question shuffling
+* Negative marking implementation
+* Analytics dashboard with performance charts
+* CSV / Excel export of results
+* REST API version using Django REST Framework
+* Docker containerization
+* Cloud deployment with CI/CD
+
+---
+
+# 👨‍💻 Developer
+
+**Jeet Lohar**
+Backend Developer | Django | Python | Full Stack Enthusiast
+
+---
+
+# ⭐ Why MangaQuiz Is Not Just Another CRUD Project
+
+Unlike basic CRUD applications, MangaQuiz implements:
+
+* A complete examination lifecycle
+* Role-based permission system
+* Real-time exam handling logic
+* Submission tracking architecture
+* Instructor-level moderation control
+* Secure evaluation system
+
+It reflects production-level thinking and real-world platform simulation rather than a simple academic project.
+
+---
+
+# 📜 License
+
+This project is licensed under the MIT License.
