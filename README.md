@@ -116,16 +116,16 @@ MangaQuiz/
 
 # 🔄 Application Workflow
 
-1️⃣ User registers → OTP verification
-2️⃣ Role assigned (Instructor / Student)
-3️⃣ Instructor creates test
-4️⃣ Instructor adds questions
-5️⃣ Instructor assigns test
-6️⃣ Student attempts exam (Auto-save enabled)
-7️⃣ Submission stored securely
-8️⃣ Instructor reviews responses
-9️⃣ Instructor publishes results
-🔟 Student views marks
+* 1️⃣ User registers → OTP verification
+* 2️⃣ Role assigned (Instructor / Student)
+* 3️⃣ Instructor creates test
+* 4️⃣ Instructor adds questions
+* 5️⃣ Instructor assigns test
+* 6️⃣ Student attempts exam (Auto-save enabled)
+* 7️⃣ Submission stored securely
+* 8️⃣ Instructor reviews responses
+* 9️⃣ Instructor publishes results
+* 🔟 Student views marks
 
 ---
 
