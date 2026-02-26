@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  /* ---------- Publish Button ---------- */
+  .publish-btn {
+    border-radius: 30px;
+    font-weight: 600;
+    padding: 10px 26px;
+    transition: all 0.25s ease;
+    background: linear-gradient(45deg, #28a745, #218838);
+    color: white;
+  }
+
+  .publish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  /* ---------- Button Container ---------- */
+  .publish-action-wrapper {
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+
+  .custom-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .custom-table th,
+  .custom-table td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .custom-table th:nth-child(1),
+  .custom-table td:nth-child(1) { width: 120px; } /* Reg No */
+
+  .custom-table th:nth-child(2),
+  .custom-table td:nth-child(2) { width: 200px; } /* Student */
+
+  .custom-table th:nth-child(3),
+  .custom-table td:nth-child(3) { width: 120px; } /* Section */
+
+  .custom-table th:nth-child(4),
+  .custom-table td:nth-child(4) { width: 140px; } /* Status */
+
+  .custom-table th:nth-child(5),
+  .custom-table td:nth-child(5) { width: 120px; } /* Marks */
+
+  .custom-table th:nth-child(6),
+  .custom-table td:nth-child(6) { width: 180px; } /* Submitted At */
+
+  .custom-table th:nth-child(7),
+  .custom-table td:nth-child(7) { width: 120px; text-align: center; } /* Action */
+
+
+  /* ---------- Action Column ---------- */
+  .action-cell {
+    text-align: center;
+  }
+
+  /* ---------- View Button ---------- */
+  .view-btn {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+  }
+
+  .view-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.35);
+    color: #fff;
+  }
+</style>
+
+<div class="dashboard-container">
+
+  <!-- Header -->
+  <div class="dashboard-header d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="mb-1">Submissions : {{ test.title }}</h1>
+    </div>
+
+    <!-- Meta Info -->
+    <div class="d-flex gap-2">
+      <span class="badge bg-primary fs-6 px-3 py-2">
+        ⏱ {{ test.duration_minutes }} mins
+      </span>
+      <span class="badge bg-success fs-6 px-3 py-2">
+        🏆 Total Marks: {{ test.total_marks }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+    <div class="stats-row mt-4">
+        <div class="stat-card">
+            <h1>{{ assigned_count }}</h1>
+            <p>Assigned</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>{{ submitted_count }}</h1>
+            <p>Submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>{{ pending_count }}</h1>
+            <p>Pending</p>
+        </div>
+    </div>
+
+  <!-- Table -->
+  <div class="table-card mt-4">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Reg. No</th>
+          <th>Student</th>
+          <th>Section</th>
+          <th>Status</th>
+          <th>Marks</th>
+          <th>Submitted At</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for row in submission_data %}
+        <tr>
+          <td><strong>{{ row.student.user.registration_number }}</strong></td>
+          <td>{{ row.student.user.get_full_name }}</td>
+          <td>{{ row.student.section }}</td>
+
+          {% if row.submission %}
+            <td>
+              <span class="badge bg-success">Submitted</span>
+            </td>
+
+            <!-- MARKS stays pure -->
+            <td>
+              {{ row.submission.score }}
+              <span class="text-muted">/ {{ test.total_marks }}</span>
+            </td>
+
+            <td>
+              {{ row.submission.submitted_at|date:"d M Y, H:i" }}
+            </td>
+
+            <!-- ACTION column -->
+            <td class="text-center">
+              {% if row.submission.is_result_published %}
+                <a
+                  href="{% url 'teacher:teacher_student_result' test.id row.student.id %}"
+                  class="view-btn"
+                >
+                  View Result
+                </a>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          {% else %}
+            <td>
+              <span class="badge bg-danger">Not Submitted</span>
+            </td>
+            <td>—</td>
+            <td>—</td>
+            <td class="text-center">—</td>
+          {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="empty-cell">
+            No students assigned to this test
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Publish / Unpublish Button (Right Bottom) -->
+  <div class="publish-action-wrapper">
+    {% if submission_data %}
+      {% with submission_data.0.submission as first_submission %}
+        <form method="post" action="{% url 'teacher:toggle_publish_results' test.id %}">
+          {% csrf_token %}
+
+          {% if first_submission and first_submission.is_result_published %}
+            <input type="hidden" name="action" value="unpublish">
+            <button type="submit" class="btn btn-warning publish-btn">
+              🔒 Unpublish Results
+            </button>
+          {% else %}
+            <input type="hidden" name="action" value="publish">
+            <button type="submit" class="btn btn-success publish-btn">
+              📢 Publish Results
+            </button>
+          {% endif %}
+        </form>
+      {% endwith %}
+    {% endif %}
+  </div>
+
+</div>
+
+{% endblock %}

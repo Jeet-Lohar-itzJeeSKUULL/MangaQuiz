@@ -1,0 +1,12 @@
+/* Theme variables (Bootstrap overrides) */
+/* Colors (defined in project spec) */
+/* --color-primary: #3F51B5; --color-secondary: #009688; --color-accent: #FFC107; */
+
+.card-custom {
+  border-radius: 12px;
+  /* TODO: add soft shadow */
+}
+
+.btn-primary-custom {
+  /* TODO: override bootstrap primary with project palette */
+}

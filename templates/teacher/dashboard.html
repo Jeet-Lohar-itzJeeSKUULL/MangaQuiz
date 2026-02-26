@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container teacher">
+
+    <!-- HEADER -->
+    <div class="dashboard-header teacher-header">
+        <h1>Teacher Dashboard</h1>
+        <p class="meta">Manage tests, assignments and submissions</p>
+    </div>
+
+    <!-- STATS (4 cards single row) -->
+    <div class="teacher-stats">
+        <div class="teacher-stat">
+            <h2>{{ total_tests }}</h2>
+            <p>Total Tests</p>
+        </div>
+
+        <div class="teacher-stat">
+            <h2>{{ active_tests }}</h2>
+            <p>Active Tests</p>
+        </div>
+
+        <div class="teacher-stat">
+            <h2>{{ total_assignments }}</h2>
+            <p>Assignments</p>
+        </div>
+
+        <div class="teacher-stat">
+            <h2>{{ total_submissions }}</h2>
+            <p>Submissions</p>
+        </div>
+    </div>
+
+    <!-- TEST LIST -->
+    <h3 class="tests-heading">My Tests</h3>
+
+    {% if tests %}
+    <div class="table-wrapper">
+      <table class="teacher-table">
+          <thead>
+              <tr>
+                  <th class="left">Test</th>
+                  <th class="center">Duration</th>
+                  <th class="center">Assigned</th>
+                  <th class="center">Submissions</th>
+                  <th class="center">Status</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for test in tests %}
+              <tr>
+                  <td class="left">{{ test.title }}</td>
+                  <td class="center">{{ test.duration_minutes }} mins</td>
+                  <td class="center">{{ test.assigned_count }}</td>
+                  <td class="center">{{ test.submission_count }}</td>
+                  <td class="center">
+                      {% if test.is_active %}
+                          <span class="status-badge active">Active</span>
+                      {% else %}
+                          <span class="status-badge closed">Closed</span>
+                      {% endif %}
+                  </td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+    </div>
+
+    {% else %}
+        <p>No tests created yet.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

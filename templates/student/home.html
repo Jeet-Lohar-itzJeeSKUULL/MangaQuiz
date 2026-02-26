@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load student_extras %}
+{% block content %}
+<div class="dashboard-container">
+
+    <!-- DASHBOARD HEADER -->
+    <div class="dashboard-header">
+        <h1>Welcome, {{ student.first_name|upper }} 👋</h1>
+
+        <p class="meta">
+            Registration No:
+            <strong>{{ student.registration_number }}</strong>
+            &nbsp;·&nbsp;
+            Section:
+            <strong>{{ profile.section }}</strong>
+        </p>
+
+        <p class="subject">{{ profile.subject }}</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+        <div class="stat-card completed">
+            <h3>{{ completed_count }}</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card pending">
+            <h3>{{ pending_count }}</h3>
+            <p>Result Pending</p>
+        </div>
+
+        <div class="stat-card published">
+            <h3>{{ published_count }}</h3>
+            <p>Results Published</p>
+        </div>
+    </div>
+
+    <!-- TESTS -->
+    <h3 class="tests-heading">Your Tests</h3>
+
+    <div class="tests-grid">
+        {% if assignments %}
+            {% for assignment in assignments %}
+                <div class="test-card">
+                    <div class="test-header">
+                        <h5>{{ assignment.test.title }}</h5>
+                        <span class="duration">
+                            ⏱ {{ assignment.test.duration_minutes }} mins
+                        </span>
+                    </div>
+
+                    <div class="test-actions">
+                        {% if assignment.test.id in completed_test_ids %}
+                            <span class="status completed">Completed</span>
+                        {% else %}
+                            <a href="{% url 'student_test_instructions' assignment.id %}"
+                              class="btn start-btn">
+                                Start Test
+                            </a>
+                        {% endif %}
+
+                        {% with submission=submission_map|get_item:assignment.id %}
+                            {% if submission %}
+                                {% if submission.is_result_published %}
+                                    <a href="{% url 'student_test_result' assignment.id %}"
+                                      class="btn result-btn">
+                                        View Result
+                                    </a>
+                                {% else %}
+                                    <span class="status pending">Result Pending</span>
+                                {% endif %}
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <!-- EMPTY STATE -->
+            <div class="empty-state-card">
+                <svg width="180" height="140" viewBox="0 0 200 150" fill="none">
+                    <rect x="20" y="30" width="160" height="90" rx="16" fill="#EEF2FF"/>
+                    <rect x="40" y="50" width="120" height="12" rx="6" fill="#C7D2FE"/>
+                    <rect x="40" y="72" width="90" height="12" rx="6" fill="#C7D2FE"/>
+                    <rect x="40" y="94" width="60" height="12" rx="6" fill="#C7D2FE"/>
+                    <circle cx="150" cy="45" r="6" fill="#6366F1"/>
+                </svg>
+
+                <h4>No Tests Assigned Yet</h4>
+                <p>
+                    Once your instructor assigns a test, it will appear here.
+                    Sit tight and check back soon 🚀
+                </p>
+            </div>
+        {% endif %}
+      </div> 
+    </div>
+{% endblock %}

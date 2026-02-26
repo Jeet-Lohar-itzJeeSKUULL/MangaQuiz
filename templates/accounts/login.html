@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% block title %}Login | MangaQuiz{% endblock %}
+{% block content %}
+{% with hide_navbar=True %}
+
+<style>
+/* ===== LOGIN PAGE ===== */
+
+.login-wrapper {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px; /* small safety padding for mobile */
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.login-title h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.login-title p {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* Input wrapper with icon */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* ===== INPUT WITH ICONS ===== */
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 44px 12px 44px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* Force all left icons same alignment */
+.input-icon.left {
+    position: absolute;
+    left: 14px;            /* FIXED distance */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    width: 20px;           /* FIXED width */
+    text-align: center;    /* Center icon inside width */
+}
+
+.input-icon.right {
+  right: 14px;
+  z-index: 5;          /* 👈 THIS is the key fix */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.input-icon.right:hover {
+  opacity: 1;
+}
+
+.input-icon svg {
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+}
+
+.input-icon.right:hover svg {
+  color: #4f46e5;
+}
+
+/* Password toggle */
+.toggle-password {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+/* Login button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg,#6366f1,#4f46e5);
+  color: white;
+  margin-top: 6px;
+}
+
+.login-btn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.login-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.login-footer a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form-errors {
+  margin-top: 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="login-title">
+      <h2>Welcome Back 👋</h2>
+      <p>Login to continue to MangaQuiz</p>
+    </div>
+
+    <form method="post" id="loginForm">
+      {% csrf_token %}
+
+        <div class="form-group">
+        <label>Registration Number</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">👤</span>
+            {{ form.registration_number }}
+        </div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+
+            <div class="input-wrapper">
+                <span class="input-icon left">🔒</span>
+
+                {{ form.password }}
+
+                <span
+                    class="input-icon right toggle-password"
+                    id="togglePassword"
+                    title="Show / Hide Password"
+                    >
+                    <!-- Eye Icon -->
+                    <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-width="2"
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478
+                        0 8.268 2.943 9.542 7-1.274 4.057-5.064
+                        7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                    </svg>
+
+                    <!-- Eye Slash Icon -->
+                    <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        style="display:none">
+                        <path stroke-width="2"
+                        d="M3 3l18 18M10.585 10.585A2 2 0 0012 14
+                        a2 2 0 001.414-.586M9.88 5.093A9.955
+                        9.955 0 0112 5c4.478 0 8.268 2.943
+                        9.542 7a9.973 9.973 0 01-4.293
+                        5.037M6.61 6.61A9.973 9.973 0
+                        002.458 12c1.274 4.057 5.064
+                        7 9.542 7 1.308 0 2.557-.252
+                        3.707-.707"/>
+                    </svg>
+                </span>
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+            Login
+        </button>
+    </form>
+
+    {% if form.non_field_errors %}
+    <div class="form-errors">
+        {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="login-footer">
+      New student?
+      <a href="/register/">Register here</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const passwordInput = document.querySelector('input[name="password"]');
+    const toggle = document.getElementById("togglePassword");
+    const eyeOpen = document.getElementById("eyeOpen");
+    const eyeClosed = document.getElementById("eyeClosed");
+    const form = document.getElementById("loginForm");
+    const btn = document.getElementById("loginBtn");
+
+    // Show / Hide password
+    toggle.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+
+        passwordInput.type = isHidden ? "text" : "password";
+        eyeOpen.style.display = isHidden ? "none" : "block";
+        eyeClosed.style.display = isHidden ? "block" : "none";
+    });
+
+    // Loading state
+    form.addEventListener("submit", () => {
+        btn.classList.add("loading");
+        btn.innerHTML = "Logging in…";
+    });
+});
+</script>
+
+{% endwith %}
+{% endblock %}

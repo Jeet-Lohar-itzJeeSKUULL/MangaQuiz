@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% load student_extras %}
+{% block content %}
+
+<style>
+/* ===== TEST PAGE ===== */
+
+.test-wrapper {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.test-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.timer-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Question Card */
+.question-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.question-title {
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* Options */
+.option-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.option-item:hover {
+    background: #f1f5f9;
+}
+
+.option-item input {
+    margin-right: 10px;
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.btn-save {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    background: #e2e8f0;
+    cursor: pointer;
+}
+
+.btn-finish {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    background: linear-gradient(135deg,#6366f1,#4f46e5);
+    color: white;
+    cursor: pointer;
+}
+
+.btn-finish:hover {
+    opacity: 0.95;
+}
+
+.autosave-status {
+    text-align: right;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+    padding-right: 4px;
+    opacity: 0.9;
+}
+
+.autosave-success {
+    color: #16a34a;
+}
+
+.autosave-error {
+    color: #dc2626;
+}
+</style>
+
+
+<div class="test-wrapper">
+
+    <div class="test-header">
+        <div class="test-title">
+            {{ assignment.test.title }}
+        </div>
+
+        <div class="timer-badge">
+            ⏱ Time Remaining: <span id="time"></span>
+        </div>
+    </div>
+
+    <div class="autosave-status" id="autosaveStatus">
+        Auto-save enabled
+    </div>
+
+
+    <form method="post" id="test-form">
+      <input type="hidden" name="autosave" id="autosaveField" value="0">
+        {% csrf_token %}
+
+        {% for question in questions %}
+            <div class="question-card">
+                <div class="question-title">
+                    Q{{ forloop.counter }}. {{ question.text }}
+                </div>
+
+                {% for option in question.options.all %}
+                    <label class="option-item">
+                        <input
+                            type="radio"
+                            name="question_{{ question.id }}"
+                            value="{{ option.id }}"
+                            {% if answers|get_item:question.id == option.id %}
+                                checked
+                            {% endif %}
+                        >
+                        {{ option.text }}
+                    </label>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="action-buttons">
+            <button type="submit" class="btn-save">
+                Save Answers
+            </button>
+
+            <button type="submit" name="finish" value="1" class="btn-finish">
+                Finish Test
+            </button>
+        </div>
+
+    </form>
+</div>
+
+
+<!-- ⏱️ COUNTDOWN SCRIPT -->
+<script>
+let timeLeft = {{ remaining_seconds }};
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${minutes}:${secs.toString().padStart(2, "0")}`;
+}
+
+const timerElement = document.getElementById("time");
+timerElement.textContent = formatTime(timeLeft);
+
+const timer = setInterval(() => {
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        alert("Time is up! Your test will be submitted automatically.");
+        document.getElementById("test-form").submit();
+    } else {
+        timeLeft--;
+        timerElement.textContent = formatTime(timeLeft);
+    }
+}, 1000);
+
+// ===== AUTO SAVE EVERY 10 SECONDS =====
+
+const form = document.getElementById("test-form");
+const autosaveField = document.getElementById("autosaveField");
+const autosaveStatus = document.getElementById("autosaveStatus");
+
+let autosaveInterval = setInterval(() => {
+
+    // Don't autosave if time finished
+    if (timeLeft <= 0) return;
+
+    // Mark as autosave
+    autosaveField.value = "1";
+
+    // Submit silently using fetch
+    fetch("", {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    })
+    .then(() => {
+        autosaveStatus.textContent = "✔ Auto-saved at " + new Date().toLocaleTimeString();
+        autosaveStatus.className = "autosave-status autosave-success";
+    })
+    .catch(() => {
+        autosaveStatus.textContent = "⚠ Auto-save failed";
+        autosaveStatus.className = "autosave-status autosave-error";
+    });
+
+}, 10000); // 10 seconds
+</script>
+
+{% endblock %}

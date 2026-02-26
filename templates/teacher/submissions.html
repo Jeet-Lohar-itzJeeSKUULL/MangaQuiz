@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1>Submissions</h1>
+        <p class="subject">Test-wise submission overview</p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Test</th>
+                    <th>Duration</th>
+                    <th>Assigned</th>
+                    <th>Submissions</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for test in tests %}
+                <tr>
+                    <td>{{ test.title }}</td>
+                    <td>{{ test.duration_minutes }} mins</td>
+                    <td>{{ test.assigned_count }}</td>
+                    <td>{{ test.submission_count }}</td>
+                    <td>
+                        <a href="{% url 'teacher:test_submissions_detail' test.id %}" class="btn view-btn">View</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-cell">
+                        No tests created yet
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

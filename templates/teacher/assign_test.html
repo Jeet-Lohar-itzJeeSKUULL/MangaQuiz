@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* Wrapper */
+.assign-wrapper {
+    padding: 70px 0;
+}
+
+/* Card */
+.assign-card {
+    background: #ffffff;
+    padding: 45px 50px;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+}
+
+/* Header */
+.assign-title {
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.assign-subtitle {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 35px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Dropdown */
+.form-select {
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.form-select:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78,115,223,0.15);
+}
+
+/* Helper text */
+.helper-text {
+    font-size: 13px;
+    color: #6c757d;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Button */
+.assign-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    border: none;
+    color: white;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.assign-btn:hover {
+    opacity: 0.95;
+    transform: translateY(-2px);
+}
+
+/* Success */
+.success-message {
+    background: #e6f9f0;
+    color: #1cc88a;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+</style>
+
+<div class="container assign-wrapper">
+    <div class="assign-card">
+
+        <h3 class="assign-title">Assign Test</h3>
+        <p class="assign-subtitle">
+            Select a test and assign it to a specific section.
+        </p>
+
+        {% if success %}
+            <div class="success-message">
+                {{ success }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Test Field -->
+            <div class="form-group">
+                <label class="form-label">Select Test</label>
+                <select name="test" class="form-select" required>
+                    {% for test in tests %}
+                        <option value="{{ test.id }}">{{ test.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Section Field -->
+            <div class="form-group">
+                <label class="form-label">Select Section</label>
+                <select name="section" class="form-select" required>
+                    <option value="9P133">9P133</option>
+                </select>
+                <span class="helper-text">
+                    Students in this section will get access to this test.
+                </span>
+            </div>
+
+            <button type="submit" class="assign-btn">
+                Assign Test
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

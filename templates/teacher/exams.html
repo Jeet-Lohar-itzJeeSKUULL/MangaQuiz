@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h1>Exams</h1>
+        <p class="subject">
+            Create, manage, assign tests and view submissions & results
+        </p>
+    </div>
+
+    <!-- ACTION CARDS -->
+    <div class="exam-actions-grid">
+
+        <div class="exam-action-card">
+            <div class="card-content">
+                <div class="icon">📝</div>
+                <div class="text">
+                    <h3>Create Test</h3>
+                    <p>Create a new exam with questions, marks and duration.</p>
+                </div>
+            </div>
+            <a href="{% url 'teacher:create_test' %}" class="action-btn">Create</a>
+        </div>
+
+        <div class="exam-action-card">
+            <div class="card-content">
+                <div class="icon">⚙️</div>
+                <div class="text">
+                    <h3>Manage Tests</h3>
+                    <p>Edit, activate or deactivate existing tests.</p>
+                </div>
+            </div>
+            <a href="{% url 'teacher:manage_tests' %}" class="action-btn">Manage</a>
+        </div>
+
+        <div class="exam-action-card">
+            <div class="card-content">
+                <div class="icon">👥</div>
+                <div class="text">
+                    <h3>Assign Tests</h3>
+                    <p>Assign exams to students or sections.</p>
+                </div>
+            </div>
+            <a href="{% url 'teacher:assign_test' %}" class="action-btn">Assign</a>
+        </div>
+
+        <div class="exam-action-card">
+            <div class="card-content">
+                <div class="icon">📊</div>
+                <div class="text">
+                    <h3>Submissions</h3>
+                    <p>View submissions and publish results.</p>
+                </div>
+            </div>
+            <a href="{% url 'teacher:submissions' %}" class="action-btn">View</a>
+        </div>
+
+    </div>
+
+
+    <!-- MY TESTS TABLE -->
+    <h3 class="tests-heading">My Tests</h3>
+
+    <div class="table-card">
+        <table class="tests-table">
+            <thead>
+            <tr>
+                <th>Test</th>
+                <th class="center">Duration</th>
+                <th class="center">Total Marks</th>
+                <th class="center">Assigned</th>
+                <th class="center">Submissions</th>
+                <th class="center">Status</th>
+                <th class="right">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for test in tests %}
+            <tr>
+                <td><strong>{{ test.title }}</strong></td>
+                <td class="center">{{ test.duration_minutes }} mins</td>
+                <td class="center">{{ test.calculated_total_marks|default:0 }}</td>
+                <td class="center">{{ test.assignment_count }}</td>
+                <td class="center">{{ test.submission_count }}</td>
+                <td class="center">
+                    {% if test.is_active %}
+                        <span class="status-badge active">Active</span>
+                    {% else %}
+                        <span class="status-badge closed">Closed</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a href="#" class="view">View</a>
+                    <a href="#" class="edit">Edit</a>
+                    <a href="#" class="delete">Delete</a>
+                    <a href="#" class="disable">Disable</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  /* ---------- Shared Result Styles ---------- */
+  .result-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #22c55e);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .badge-pass {
+    background: #22c55e;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .badge-fail {
+    background: #ef4444;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .option {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+  }
+
+  .option.correct {
+    background: #ecfdf5;
+    border-color: #22c55e;
+    color: #166534;
+    font-weight: 600;
+  }
+
+  .option.wrong {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+
+  .option.selected {
+    border-style: dashed;
+  }
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .question-marks {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .marks-full {
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #22c55e;
+  }
+
+  .marks-zero {
+    background: #fef2f2;
+    color: #7f1d1d;
+    border: 1px solid #ef4444;
+  }
+</style>
+
+<div class="dashboard-container">
+
+  <!-- RESULT SUMMARY -->
+  <div class="result-card d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+      <h2 class="mb-1">
+        {{ test.title }} — {{ student.user.get_full_name }}
+      </h2>
+
+      <p class="text-muted mb-1">
+        Reg No: {{ student.user.registration_number }} • Section: {{ student.section }}
+      </p>
+
+      <p class="text-muted mb-2">
+        Submitted at {{ submission.submitted_at|date:"d M Y, H:i" }}
+      </p>
+
+      {% if submission.score >= test.total_marks|divisibleby:2 %}
+        <span class="badge-pass">PASS</span>
+      {% else %}
+        <span class="badge-fail">FAIL</span>
+      {% endif %}
+    </div>
+
+    <div class="score-circle">
+      {{ submission.score }} / {{ total_marks }}
+    </div>
+  </div>
+
+  <!-- QUESTIONS REVIEW -->
+    {% for item in answers %}
+    <div class="result-card">
+        <div class="question-header mb-3">
+        <h3 class="mb-0">
+            Q{{ forloop.counter }}. {{ item.question.text }}
+        </h3>
+
+        {% if item.obtained_marks > 0 %}
+            <span class="question-marks marks-full">
+            +{{ item.obtained_marks }} / {{ item.total_marks }}
+            </span>
+        {% else %}
+            <span class="question-marks marks-zero">
+            0 / {{ item.total_marks }}
+            </span>
+        {% endif %}
+        </div>
+
+        {% for option in item.options %}
+        {% if option.is_correct %}
+            <div class="option correct">
+            ✔ {{ option.text }} (Correct)
+            </div>
+        {% elif option.id == item.selected_option.id %}
+            <div class="option wrong selected">
+            ✖ {{ option.text }} (Student Answer)
+            </div>
+        {% else %}
+            <div class="option">
+            {{ option.text }}
+            </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+  <!-- ACTION -->
+  <div class="d-flex justify-content-end mt-4">
+    <a
+      href="{% url 'teacher:test_submissions_detail' test.id %}"
+      class="btn btn-primary px-4 py-2"
+    >
+      ← Back to Submissions
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}

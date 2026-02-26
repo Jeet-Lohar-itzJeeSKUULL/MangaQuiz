@@ -1,0 +1,509 @@
+{% extends "base.html" %}
+{% block title %}Register | MangaQuiz{% endblock %}
+{% block content %}
+
+<style>
+/* ===== REGISTER PAGE ===== */
+
+.register-wrapper {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+}
+
+.register-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-title h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.register-title p {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* Grid layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-grid label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #475569;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Input wrapper */
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    padding: 12px 44px 12px 42px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* Icons */
+.input-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.input-icon.left {
+    left: 14px;
+}
+
+.input-icon.right {
+    right: 14px;
+    cursor: pointer;
+}
+
+/* ===== OTP FIELD (MATCH OTHER FIELDS) ===== */
+
+.otp-section {
+    display: none;
+    margin-top: 12px;
+}
+
+.otp-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.otp-wrapper input {
+    width: 100%;
+    padding: 12px 95px 12px 42px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.otp-wrapper input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+.otp-message {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #64748b;
+    min-height: 18px;
+}
+
+.otp-message.success {
+    color: #16a34a;
+}
+
+.otp-message.error {
+    color: #dc2626;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg,#6366f1,#4f46e5);
+    color: white;
+}
+
+.btn-secondary {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: #e2e8f0;
+    font-size: 0.8rem;
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.footer-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.85rem;
+}
+
+.footer-link a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ===== EMAIL + OTP BUTTON INSIDE FIELD ===== */
+
+.email-wrapper input,
+.otp-wrapper input {
+    padding-right: 95px;   /* space for button */
+}
+
+.verify-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg,#6366f1,#4f46e5);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verify-btn:hover {
+    opacity: 0.9;
+}
+
+.verified-btn {
+    background: #16a34a !important;
+    cursor: not-allowed !important;
+}
+
+</style>
+
+<div class="register-wrapper">
+<div class="register-card">
+
+<div class="register-title">
+    <h2>Create Account ✨</h2>
+    <p>Join MangaQuiz today</p>
+</div>
+
+<form method="post" id="registerForm">
+{% csrf_token %}
+
+<div class="form-grid">
+
+    <!-- First Name -->
+    <div>
+        <label>First Name</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">👤</span>
+            {{ form.first_name }}
+        </div>
+    </div>
+
+    <!-- Last Name -->
+    <div>
+        <label>Last Name</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">👤</span>
+            {{ form.last_name }}
+        </div>
+    </div>
+
+    <!-- Registration Number -->
+    <div class="full-width">
+        <label>Registration Number</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">🆔</span>
+            {{ form.registration_number }}
+        </div>
+    </div>
+
+    <!-- Email -->
+    <div class="full-width">
+        <label>Email Address</label>
+        <div class="input-wrapper email-wrapper">
+            <span class="input-icon left">📧</span>
+            {{ form.email }}
+            <button type="button" class="verify-btn" id="sendOtpBtn">
+                Verify
+            </button>
+        </div>
+    </div>
+
+    <!-- OTP Section-->
+    <div class="otp-section full-width" id="otpSection">
+        <label>Enter OTP</label>
+        <div class="input-wrapper otp-wrapper">
+            <span class="input-icon left">🔑</span>
+            <input type="text" id="otpInput" placeholder="Enter OTP">
+            <button type="button" class="verify-btn" id="verifyOtpBtn">
+                Verify
+            </button>
+        </div>
+        <div class="otp-message" id="otpMessage"></div>
+    </div>
+
+    <!-- Password -->
+    <div class="full-width">
+        <label>Password</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">🔒</span>
+            {{ form.password }}
+            <span class="input-icon right" onclick="togglePassword('id_password')">👁</span>
+        </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="full-width">
+        <label>Confirm Password</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">🔒</span>
+            {{ form.confirm_password }}
+            <span class="input-icon right" onclick="togglePassword('id_confirm_password')">👁</span>
+        </div>
+    </div>
+
+    <!-- Subject -->
+    <div>
+        <label>Subject</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">📚</span>
+            {{ form.subject }}
+        </div>
+    </div>
+
+    <!-- Section -->
+    <div>
+        <label>Section</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">🏷</span>
+            {{ form.section }}
+        </div>
+    </div>
+
+    <!-- Roll -->
+    <div>
+        <label>Roll Number</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">🔢</span>
+            {{ form.roll_number }}
+        </div>
+    </div>
+
+    <!-- Phone -->
+    <div>
+        <label>Phone Number</label>
+        <div class="input-wrapper">
+            <span class="input-icon left">📱</span>
+            {{ form.phone }}
+        </div>
+    </div>
+
+</div>
+
+<br>
+
+<br>
+
+<button type="submit" class="btn-primary" id="registerBtn" disabled>
+Register
+</button>
+
+</form>
+
+<div class="footer-link">
+Already have an account?
+<a href="/login/">Login here</a>
+</div>
+
+</div>
+</div>
+
+<script>
+// Show/Hide Password
+function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+// OTP Logic
+const sendOtpBtn = document.getElementById("sendOtpBtn");
+const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+const otpSection = document.getElementById("otpSection");
+const otpMessage = document.getElementById("otpMessage");
+const registerBtn = document.getElementById("registerBtn");
+let resendTimerInterval = null;
+let resendTimeLeft = 60;
+let isVerified = false;
+
+sendOtpBtn.onclick = function () {
+
+    if (sendOtpBtn.disabled) return;
+
+    const email = document.getElementById("id_email").value;
+
+    fetch("/send-otp/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value,
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `email=${email}`
+    })
+    .then(res => res.json())
+    .then(data => {
+
+    if (data.success) {
+
+        otpSection.style.display = "block";
+        otpMessage.textContent = "OTP sent to your email.";
+        otpMessage.className = "otp-message success";
+
+        // Start cooldown
+        resendTimeLeft = 60;
+        sendOtpBtn.disabled = true;
+
+        resendTimerInterval = setInterval(() => {
+
+            // Stop if verified
+            if (isVerified) {
+                clearInterval(resendTimerInterval);
+                return;
+            }
+
+            resendTimeLeft--;
+
+            sendOtpBtn.textContent = `Resend in ${resendTimeLeft}s`;
+
+            if (resendTimeLeft <= 0) {
+                clearInterval(resendTimerInterval);
+                sendOtpBtn.disabled = false;
+                sendOtpBtn.textContent = "Resend OTP";
+            }
+
+        }, 1000);
+    } else {
+            otpMessage.textContent = data.message || "Failed to send OTP.";
+            otpMessage.className = "otp-message error";
+        }
+
+    });
+};
+
+function startOtpCooldown() {
+
+    otpCooldown = 60;
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.style.opacity = "0.6";
+    sendOtpBtn.style.cursor = "not-allowed";
+
+    sendOtpBtn.textContent = `Resend in ${otpCooldown}s`;
+
+    otpInterval = setInterval(() => {
+
+        otpCooldown--;
+
+        sendOtpBtn.textContent = `Resend in ${otpCooldown}s`;
+
+        if (otpCooldown <= 0) {
+            clearInterval(otpInterval);
+            sendOtpBtn.disabled = false;
+            sendOtpBtn.textContent = "Resend OTP";
+            sendOtpBtn.style.opacity = "1";
+            sendOtpBtn.style.cursor = "pointer";
+        }
+
+    }, 1000);
+}
+
+verifyOtpBtn.onclick = function () {
+    const otp = document.getElementById("otpInput").value;
+
+    fetch("/verify-otp/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value,
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `otp=${otp}`
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.success) {
+
+            isVerified = true;
+
+            // 🛑 Stop countdown immediately
+            if (resendTimerInterval) {
+                clearInterval(resendTimerInterval);
+            }
+
+            otpMessage.textContent = "Email verified successfully ✔";
+            otpMessage.className = "otp-message success";
+
+            registerBtn.disabled = false;
+
+            // Disable email field
+            const emailField = document.getElementById("id_email");
+            emailField.readOnly = true;
+            emailField.style.backgroundColor = "#f1f5f9";
+            emailField.style.cursor = "not-allowed";
+
+            // Update email button
+            sendOtpBtn.textContent = "Verified ✔";
+            sendOtpBtn.classList.add("verified-btn");
+            sendOtpBtn.disabled = true;
+
+            // Update OTP button
+            verifyOtpBtn.textContent = "Verified ✔";
+            verifyOtpBtn.classList.add("verified-btn");
+            verifyOtpBtn.disabled = true;
+
+            // Auto hide OTP
+            setTimeout(() => {
+                otpSection.style.display = "none";
+            }, 1500);
+        }
+        else {
+            otpMessage.textContent = data.message || "Invalid OTP.";
+            otpMessage.className = "otp-message error";
+        }
+
+    });
+};
+</script>
+
+{% endblock %}
